@@ -14,3 +14,6 @@
 
 .lang-switch{display:inline-flex;border:1px solid var(--line)}.lang-switch a{padding:5px 9px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted)}.lang-switch a[aria-current=page]{background:var(--gold);color:var(--ink)}.lang-switch a:not([aria-current]):hover{color:var(--paper)}
 @media(max-width:760px){.nav nav>a[href='#path']{display:none}.lang-switch a{padding:4px 7px;font-size:11px}}
+
+/* First cohort of 2027: reference and campaign prices stay explicit. */
+.price{flex-wrap:wrap;gap:18px 24px}.price-amounts{display:flex;flex-direction:column;gap:10px}.price .price-reference{color:var(--paper);font-size:14px;line-height:1.35}.price .price-reference s{display:block;font:700 30px/1.2 Galzu,system-ui,sans-serif;margin-top:5px;text-decoration-thickness:2px;text-decoration-color:var(--gold)}.price-campaign{display:flex;flex-direction:column;gap:5px;flex:1;min-width:170px}.price .campaign-label{font-weight:700;color:var(--paper)}.price .campaign-saving{color:var(--gold);font-weight:700}.campaign-intro{color:var(--paper);max-width:34em}.campaign-intro strong{color:var(--gold)}
