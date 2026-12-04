@@ -440,7 +440,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
     </div>
   </section>
   <section class="paper formacao-home" aria-labelledby="formacao-heading">
-    <div class="wrap"><div><p class="etq mono" data-i18n="formacao_label">Galzu / Formação prática em IA</p><h2 id="formacao-heading" data-i18n="formacao_title">Traz uma ideia. Dá direção aos agentes.</h2></div><div><p data-i18n="formacao_desc">Organiza o teu projeto e aprende a orientar agentes de IA para construir, testar e melhorar uma primeira versão. Seis sessões online, em português.</p><a class="btn" href="formacao.html" data-i18n="formacao_cta">Conhecer a formação ↗</a><small data-i18n="formacao_note">Pré-inscrições para o Iniciante. Sem pagamento nesta fase.</small></div></div>
+    <div class="wrap"><div><p class="etq mono" data-i18n="formacao_label">Galzu / Formação prática em IA</p><h2 id="formacao-heading" data-i18n="formacao_title">Traz uma ideia. Dá direção aos agentes.</h2></div><div><p data-i18n="formacao_desc">Organiza o teu projeto e aprende a orientar agentes de IA para construir, testar e melhorar uma primeira versão. Seis sessões online, em português ou inglês.</p><a class="btn" href="formacao.html" data-i18n="formacao_cta">Conhecer a formação</a><small data-i18n="formacao_note">Inscrições abertas · 180 € pela formação completa · janeiro de 2027.</small></div></div>
   </section>
 </main>
 
@@ -452,7 +452,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
 <script>
 (function () {
   var EN = {
-    formacao_nav: 'AI training', formacao_label: 'Galzu / Practical AI training', formacao_title: 'Bring an idea. Give your agents direction.', formacao_desc: 'Organise your project and learn to guide AI agents to build, test and improve a first version. Six online sessions, taught in Portuguese.', formacao_cta: 'Explore the training (PT) ↗', formacao_note: 'Beginner pre-registration. No payment at this stage.', 
+    formacao_nav: 'AI training', formacao_label: 'Galzu / Practical AI training', formacao_title: 'Bring an idea. Give your agents direction.', formacao_desc: 'Organise your project and learn to guide AI agents to build, test and improve a first version. Six online sessions, taught in Portuguese or English.', formacao_cta: 'Explore the training', formacao_note: 'Enrolment open · €180 for the full course · January 2027.',
     skip: 'Skip to the diagnosis request', cta_nav: 'Book a diagnosis', kick: 'Galzu · for restaurants, today',
     h1a: 'Structure for', h1b: 'businesses.', lead: 'Purchases, stock, costs and sales in one system, under your restaurant’s own name.',
     apont: 'the system, in 5 months, just below',
@@ -488,6 +488,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
   els.forEach(function (e) { e.setAttribute('data-pt', e.innerHTML); });
   function setLang(l) {
     els.forEach(function (e) { var k = e.getAttribute('data-i18n'); e.innerHTML = (l === 'en' && EN[k] !== undefined) ? EN[k] : e.getAttribute('data-pt'); });
+    document.querySelectorAll('a[href="formacao.html"], a[href="training.html"]').forEach(function (a) { a.href = l === 'en' ? 'training.html' : 'formacao.html'; });
     document.documentElement.lang = l;
     [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
     document.title = l === 'en' ? 'Galzu | Structure for businesses' : 'Galzu | Estrutura para negócios';
@@ -533,7 +534,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
     if (!a) return;
     if (a.dataset && a.dataset.lang) { track('lingua', { idioma: a.dataset.lang }); return; }
     var h = a.getAttribute('href') || '';
-    if (h === 'formacao.html') { track('formacao_entrada', { posicao: a.closest('header') ? 'menu' : 'secao' }); }
+    if (h === 'formacao.html' || h === 'training.html') { track('formacao_entrada', { posicao: a.closest('header') ? 'menu' : 'secao' }); }
     else if (h === '#diagnostico') {
       track('cta_pedir_diagnostico', { posicao: a.classList.contains('skip') ? 'saltar' : a.closest('header') ? 'topo' : a.classList.contains('pack-cta') ? 'pacote' : a.closest('.card-main') ? 'card_principal' : 'outro' });
     } else if (h.indexOf('instagram.com') > -1) { track('contacto_clique', { canal: 'instagram' }); }

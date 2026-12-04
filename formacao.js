@@ -11,13 +11,18 @@
   const form = document.getElementById('training-form');
   const curso = form.dataset.curso || 'iniciante';
   const t = {
-    sending: form.dataset.msgSending || 'A enviar a tua pré-inscrição…',
+    sending: form.dataset.msgSending || 'A enviar o teu pedido…',
     btnSending: form.dataset.btnSending || 'A enviar…',
-    btnLabel: form.dataset.btnLabel || 'Enviar pré-inscrição ↗',
-    ok: form.dataset.msgOk || 'Pré-inscrição recebida. A tua preferência de horário ficou registada. Entraremos em contacto para confirmar a turma, o horário e as condições da edição. Ainda não tens uma vaga confirmada e não há pagamento nesta fase.',
+    btnLabel: form.dataset.btnLabel || 'Pedir informações',
+    ok: form.dataset.msgOk || 'Pedido recebido. Entraremos em contacto sobre a formação e a tua preferência de horário. Este pedido não é um pagamento nem uma inscrição confirmada. Se já pagaste pela Stripe, não precisas de pagar novamente.',
     fail: form.dataset.msgFail || 'Não conseguimos confirmar o envio. Os teus dados continuam no formulário. Tenta novamente ou escreve para galzuconsult@gmail.com. Se houve uma falha de ligação, o pedido pode já ter chegado.'
   };
-  document.querySelectorAll('[data-cta]').forEach(link => link.addEventListener('click', () => track('formacao_cta', { posicao: link.dataset.cta, curso })));
+  document.querySelectorAll('[data-cta]').forEach(link => link.addEventListener('click', () => {
+    const data = { posicao: link.dataset.cta, curso, idioma: form.dataset.idioma };
+    track('formacao_cta', data);
+    // Opening Stripe is checkout intent, never proof of payment or enrolment.
+    if (link.dataset.checkout) track('formacao_checkout', { ...data, turma: link.dataset.checkout, valor_base: 180, moeda_base: 'EUR' });
+  }));
   const status = document.getElementById('form-status');
   const button = form.querySelector('button[type=submit]');
   let sending = false;
@@ -39,7 +44,7 @@
     const contacto = String(data.contacto || '').trim();
     if (contacto.includes('@')) { data.email = contacto; data.replyto = contacto; } else { data.telefone = contacto; }
     data.consentimento = 'Aceitou contacto sobre esta edição ao enviar (aviso no formulário)';
-    Object.assign(data, campaign, { origem: 'galzu.pro' + location.pathname });
+    Object.assign(data, campaign, { origem: 'galzu.pro' + location.pathname, tipo_pedido: 'informacoes', estado_pagamento: 'nao_verificado' });
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(), 15000);
     try {
@@ -48,7 +53,7 @@
       if (!response.ok || result.success !== true) throw new Error('submission_failed');
       form.reset();
       status.textContent = t.ok;
-      track('formacao_enviada', { curso });
+      track('formacao_enviada', { curso, tipo: 'informacoes' });
     } catch {
       status.textContent = t.fail;
       track('formacao_falha', { curso });
