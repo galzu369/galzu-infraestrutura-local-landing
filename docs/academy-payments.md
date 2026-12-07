@@ -66,3 +66,32 @@ galzuconsult@gmail.com
 - A contagem de vendas vem dos pagamentos verificados e do registo de inscrições. Não existe confirmação de pagamento no JavaScript do navegador.
 - Validação local: `node --test tests/academy-checkout.test.cjs` e `node --check formacao.js`.
 - Os botões de pagamento são links HTML normais e funcionam sem JavaScript.
+
+
+
+## Termos e reembolsos — atualização de 07/12/2026
+
+- Condições públicas: https://www.galzu.pro/termos.html (PT) e #en (EN). Política de reembolsos: #reembolsos / #refunds.
+- Versão 1.0 para novas contratações após publicação: anexar ao email de confirmação o ficheiro `legal/galzv-academy-termos-2026-12-07.txt`. Um link para uma página editável não substitui o envio da cópia. Guardar a versão aceite e evidência da aceitação Stripe.
+- Máximo real de 6 alunos por turma; horários PT/EN possíveis 10–12, 16–18 e 20–22, Lisboa. Agrupar preferencialmente pelo voto maioritário; resolver a distribuição individualmente. As turmas realizam-se mesmo com um aluno. Manter dois links e pausar manualmente; não há limite automático por horário.
+- Política final adaptada à instrução do titular de cumprir a lei: reembolso comercial mínimo de 50% com pelo menos 120 horas antes da primeira sessão acordada; depois, apuramento individual, sem recusa absoluta nem retenção automática. Direitos legais prevalecem. Toda a retenção deve ser fundamentada, proporcional e justificada; devolver mais quando legalmente devido. A cláusula inicial de ausência de reembolso foi substituída.
+- A inscrição anterior à publicação não recebe retroativamente estas condições mais restritivas. Fornecer a informação legal em falta e avaliar o prazo legal aplicável; não presumir que começou a contar antes de informação adequada.
+- Cancelamentos por email: acusar a receção sem demora, até 24h, com conteúdo e data/hora do pedido. Classificar primeiro os direitos legais, só depois a política comercial. Não reembolsar automaticamente sem verificar a inscrição e a base aplicável.
+- Analisar separadamente a obrigação e o registo no Livro de Reclamações Eletrónico: titular confirmou que ainda não está registado. Não declarar no site que está registado.
+- A legislação europeia prevê uma função de retratação online desde 19/06/2026; não foi confirmada nesta revisão a transposição portuguesa. O botão de email não deve ser apresentado como uma função online completa com confirmação automática. Verificação jurídica e implementação dedicadas ficam em aberto.
+
+### Início durante os 14 dias de livre resolução
+
+Não confundir aceitação genérica dos termos com pedido expresso de início antecipado. Se o prazo ainda estiver a decorrer, obter resposta escrita antes da primeira sessão e arquivá-la, sem consentimento pré-selecionado.
+
+PT: «Solicito expressamente que a prestação da formação [identificação] comece em [data/hora], durante o meu prazo legal de livre resolução. Compreendo que, se exercer esse direito depois do início validamente solicitado, poderá ser devido o valor proporcional ao serviço efetivamente prestado, e que o direito se perde apenas após execução integral nas condições legais.»
+
+EN: “I expressly request that [course identification] begin on [date/time] during my statutory withdrawal period. I understand that withdrawal after a validly requested start may entail a proportionate charge for services actually supplied, and that the right is lost only after full performance under the legal conditions.”
+
+Sem este pedido válido e a informação necessária, não cobrar uma parcela por serviço prestado dentro do prazo de livre resolução. Não usar a aceitação dos termos como renúncia geral aos direitos do consumidor.
+
+### Mensagem a acrescentar à confirmação de novas inscrições
+
+PT: «Em anexo seguem as condições da tua inscrição, versão 1.0 de 07/12/2026. A política comercial de cancelamento não limita os teus direitos legais. Para pedidos ou esclarecimentos: galzuconsult@gmail.com.»
+
+EN: “Attached are the terms of your enrolment, version 1.0 dated 7 December 2026. The commercial cancellation policy does not limit your statutory rights. Requests and questions: galzuconsult@gmail.com.”
