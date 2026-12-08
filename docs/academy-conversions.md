@@ -10,7 +10,8 @@ O sandbox GALZV existe, mas a ligação Stripe desta sessão só expõe a conta 
 Não foi feita cobrança de teste real, importação retroativa de vendas, alteração de links, inscrição, email ou anúncio.
 
 Atualização de infraestrutura em 08/12: organização **GALZV** criada no plano Free (`jjssyertioabbvhicysc`), por escolha expressa do titular. O navegador revelou também `galzu-lead-machine` (`shdtpakiuftaeulzzddz`), pausado na organização `galzu369`, partilhada com projetos BUCO; foi preservado. O conector Supabase continua limitado à organização BUCO e rejeita a criação em GALZV por falta de permissão.
-O formulário do projeto `galzv-academy-test` ficou preparado na região Europe, com Data API desativada e RLS automático ativo; **o projeto ainda não foi criado**, falta a definição privada da palavra-passe pelo titular. Não foram criadas tabelas nem contratados planos pagos.
+O projeto `galzv-academy-test` foi criado em 08/12, depois de o titular definir a palavra-passe e pedir a submissão do formulário: ID `fyiytewlipqdgpjaiidg`, região `eu-north-1` (Stockholm), plano Free, Data API desativada e RLS automático ativo. O último estado observado era `Coming up...`; não executar a migração antes de ficar saudável. Não foram criadas tabelas nem contratados planos pagos. O conector ainda não tem acesso a esta organização/projeto; o navegador confirma a criação.
+O Preview Vercel do commit `382d764c` ficou `BLOCKED` por exigir commits verificados. A proteção mantém-se ativa; ainda é necessário um commit assinado/verificado antes da publicação de teste.
 
 O V8 completo, voz, fecho, recursos de vídeo e páginas de boas-vindas mantêm-se intactos.
 São preservados os dois Payment Links atuais e os seus campos obrigatórios de horário/termos.
