@@ -126,7 +126,7 @@ Confirmo que recebemos o pagamento da tua inscrição de [valor e moeda verifica
 
 Começamos no [dia e data confirmados], com seis aulas online, em direto, de duas horas cada. [Se conhecida: Registei a tua preferência pelas [horário], hora de Lisboa.] Envio-te o horário definitivo e o link de acesso antes da primeira aula.
 
-Em anexo tens uma página com o essencial para chegares preparado. Não precisas de estudar, instalar aplicações ou comprar subscrições. Traz o computador e uma ideia que gostavas de pôr em prática, mesmo que ainda esteja pouco definida. O resto fazemos juntos na aula.
+Em anexo tens uma página com o essencial para chegares preparado. Não precisas de estudar nem de comprar subscrições. Antes da aula, confirmamos contigo os acessos necessários e orientamos as instalações, se forem precisas. Traz o computador e uma ideia que gostavas de pôr em prática, mesmo que ainda esteja pouco definida. A preparação técnica será acompanhada pelo formador.
 
 Deixei-te uma mensagem na tua página de boas-vindas: https://www.galzu.pro/academy/boas-vindas/. Podes ver o vídeo no computador ou no telemóvel.
 
@@ -149,7 +149,7 @@ I've confirmed your payment of [verified amount and currency] for the English-la
 
 We start on [verified day and date], with six live online sessions, two hours each. [If known: I've noted your preferred time, [time], Lisbon time.] I'll send you the final schedule and joining link before the first session.
 
-I've attached a one-page guide with what you need before we start. There's no need to study, install any apps or buy a subscription beforehand. Bring your computer and an idea you'd like to put into practice, even if it's still taking shape. We'll work through the rest together in class.
+I've attached a one-page guide with what you need before we start. No need to study or buy subscriptions. Before class, we will check the access you need and guide you through any necessary installations. Bring your computer and an idea you'd like to put into practice, even if it's still taking shape. Your trainer will guide the technical preparation.
 
 Watch your welcome video here: https://www.galzu.pro/academy/welcome/. It works on your computer or phone.
 
@@ -187,7 +187,7 @@ Testes: `node scripts/build-site.cjs`, `node --test tests/*.test.cjs`, `node --c
 
 ## Anexos e limites
 
-- One-pager PT revisto: `GALZV_Academy_Antes_da_Primeira_Aula_PT_v2.pdf`, guardado nos recursos privados. Deve manter data, seis aulas de duas horas, computador, internet, telemóvel/acesso a email de recuperação, ideia de projeto, contacto e envio posterior do acesso.
+- One-pager PT revisto: `GALZV_Academy_Antes_da_Primeira_Aula_PT_v3.pdf`, guardado nos recursos privados. Deve manter data, seis aulas de duas horas, computador, internet, telemóvel/acesso a email de recuperação, ideia de projeto, contacto e envio posterior do acesso.
 - Para EN, usar `GALZV_Academy_Before_Your_First_Class_EN.pdf`, início domingo 03/01/2027. Não enviar a versão PT à turma EN.
 - Não enviar manual, prompts, exercícios, slides, links de configuração ou materiais de aula antes da primeira sessão. O manual é entregue durante a aula.
 - Não pedir palavras-passe nem códigos. Não colocar dados de alunos em prompts de vídeo.
@@ -240,3 +240,8 @@ Sem este pedido válido e a informação necessária, não cobrar uma parcela po
 PT: «Em anexo seguem as condições da tua inscrição, versão 1.0 de 07/12/2026. A política comercial de cancelamento não limita os teus direitos legais. Para pedidos ou esclarecimentos: galzuconsult@gmail.com.»
 
 EN: “Attached are the terms of your enrolment, version 1.0 dated 7 December 2026. The commercial cancellation policy does not limit your statutory rights. Requests and questions: galzuconsult@gmail.com.”
+
+
+## Sincronização pedagógica — 08/12/2026
+
+Os materiais das aulas 1 e 2 estão na V2. A preparação prévia é assistida: confirmar contas/acessos e orientar instalações quando necessário. O email automático mantém apenas a preparação essencial; não envia manuais, prompts, exercícios ou links de configuração. Não executar contactos adicionais ou reenvios por esta atualização. Os anexos de preparação usam a revisão atual do ficheiro persistente: PT conteúdo v3 e EN conteúdo v2. Referências a números anteriores neste histórico não fixam uma revisão antiga. Preservar todas as regras de pagamento, horário, corte temporal, deduplicação e privacidade.
