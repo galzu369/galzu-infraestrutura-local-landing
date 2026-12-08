@@ -2,7 +2,7 @@
 
 Atualizado em 8 de dezembro de 2026.
 
-O Welcoming Master tem autorização do titular para enviar automaticamente dois tipos de email personalizados: formulário recebido → follow-up com inscrição/pagamento; novo pagamento validado → confirmação e boas-vindas com PDF e vídeo final, conforme o corte temporal abaixo. Não é necessária aprovação individual para estes dois modelos.
+O Welcoming Master tem autorização do titular para enviar automaticamente dois tipos de email personalizados: formulário recebido → follow-up com inscrição/pagamento; novo pagamento validado → confirmação e boas-vindas com PDF e link para a página de boas-vindas, conforme o corte temporal abaixo. Não é necessária aprovação individual para estes dois modelos.
 
 A execução está numa automação externa do ChatGPT, «GALZV — inscrições e boas-vindas», acionada por emails Gmail. Este site continua sem webhook Stripe e sem envio de confirmação no JavaScript. Esta alteração documenta o processo existente; não instala um serviço de email no site.
 
@@ -24,7 +24,7 @@ Estado verificado em 07/12/2026: automação externa ativa, sem horário periód
 | Sinal | Verificação obrigatória | Ação autorizada |
 | --- | --- | --- |
 | Formulário PT/EN recebido no Gmail da Academy | Origem do formulário, contacto válido, idioma, edição, pagamentos e envios anteriores | Um follow-up personalizado com link de pagamento |
-| Notificação Stripe recebida no mesmo Gmail | Pagamento real concluído, produto, valor/moeda, participante e eventual reembolso | Uma confirmação e boas-vindas com one-pager e vídeo, apenas para pagamentos novos elegíveis |
+| Notificação Stripe recebida no mesmo Gmail | Pagamento real concluído, produto, valor/moeda, participante e eventual reembolso | Uma confirmação e boas-vindas com one-pager e página de boas-vindas, apenas para pagamentos novos elegíveis |
 | Apenas telefone, identidade ambígua, falha ou situação fora dos modelos | Informação necessária e estado dos envios | Registar pendência e pedir intervenção ao titular |
 
 Os assuntos atuais são «GALZV Academy — pedido de informações PT» e «GALZV Academy — pedido de informações EN». Também são reconhecidos os assuntos antigos «Formação Galzu — pré-inscrição Iniciante» e respetiva variante EN.
@@ -128,7 +128,7 @@ Começamos no [dia e data confirmados], com seis aulas online, em direto, de dua
 
 Em anexo tens uma página com o essencial para chegares preparado. Não precisas de estudar, instalar aplicações ou comprar subscrições. Traz o computador e uma ideia que gostavas de pôr em prática, mesmo que ainda esteja pouco definida. O resto fazemos juntos na aula.
 
-Deixei-te também um pequeno vídeo de boas-vindas em anexo.
+Deixei-te uma mensagem na tua página de boas-vindas: https://www.galzu.pro/academy/boas-vindas/. Podes ver o vídeo no computador ou no telemóvel.
 
 Se tiveres alguma dúvida, responde a este email. Estou por aqui para ajudar.
 
@@ -151,7 +151,7 @@ We start on [verified day and date], with six live online sessions, two hours ea
 
 I've attached a one-page guide with what you need before we start. There's no need to study, install any apps or buy a subscription beforehand. Bring your computer and an idea you'd like to put into practice, even if it's still taking shape. We'll work through the rest together in class.
 
-I've also attached a short welcome video (in Portuguese).
+Watch your welcome video here: https://www.galzu.pro/academy/welcome/. It works on your computer or phone.
 
 If you have any questions, just reply to this email. I'm happy to help.
 
@@ -160,26 +160,35 @@ Filipe Catalão
 GALZV Academy  
 galzuconsult@gmail.com
 
-## Vídeo final aprovado — apenas próximos pagamentos
+## Página e vídeo — próximos pagamentos, PT e EN
 
-Versão aprovada em 08/12/2026: `GALZV_Academy_Boas_Vindas_PTPT_FINAL.mp4`, 32 segundos, 1920×1080, narração PT-PT. Enviar como anexo no mesmo email de boas-vindas, juntamente com o one-pager e os termos aplicáveis. Nunca usar a prévia V03, ficheiros editáveis ou links privados como substituto.
+Atualização autorizada em 08/12/2026: página de boas-vindas embutida no percurso pós-checkout, com versões PT-PT e inglesa. O email B contém o link da página no idioma da turma; deixa de anexar o MP4. Continua a anexar o one-pager e a cópia fixa dos termos aplicáveis.
 
-- Elegibilidade: pagamento efetivamente concluído **depois de 2026-12-08T11:03:34Z** (11:03:34 em Lisboa). Usar a data real de conclusão, nunca a data de receção da notificação ou de descoberta.
-- Não enviar aos alunos anteriores, não recuperar pagamentos antigos e não enviar um email separado só com o vídeo. Um aviso atrasado de pagamento anterior ao corte não é elegível.
-- Um contacto que só preencheu o formulário pode receber o welcome completo quando fizer um novo pagamento elegível. O follow-up do formulário continua sem vídeo.
-- Deduplicar por participante, edição, pagamento e boas-vindas já enviadas. Eventos repetidos e falhas no registo não autorizam reenvio.
-- Se não for possível comprovar a data do pagamento, a identidade ou a ausência de envio anterior, registar pendência sem enviar.
-- PT: acrescentar «Deixei-te também um pequeno vídeo de boas-vindas em anexo.» EN: «I've also attached a short welcome video (in Portuguese).» O vídeo aprovado é PT-PT; não o apresentar como inglês nem gerar nova versão automaticamente.
-- Materializar o MP4 final a partir dos recursos persistentes privados; verificar nome, versão, integridade e tamanho. Usar anexos de ficheiro do conector Gmail, sem bytes embutidos no corpo. Confirmar que o total MIME estimado fica abaixo de 25 MB.
-- Se o vídeo não estiver disponível ou o total exceder o limite, não substituir pela prévia nem enviar confirmação incompleta: registar bloqueio e avisar o titular.
-- Registar versão/hash do vídeo e identificadores dos anexos no registo privado. Não colocar esses identificadores privados nem dados dos alunos no GitHub.
+| Turma | Página de boas-vindas | One-pager público |
+| --- | --- | --- |
+| PT | https://www.galzu.pro/academy/boas-vindas/ | /academy/boas-vindas/media/antes-da-primeira-aula.pdf |
+| EN | https://www.galzu.pro/academy/welcome/ | /academy/welcome/media/before-your-first-class.pdf |
 
-Esta atualização configura os próximos envios; não executa envios nem pagamentos de teste. A ativação continua dependente dos eventos Gmail existentes e da validação do pagamento.
+- Os Payment Links distintos encaminham para a página correspondente através de `after_completion.redirect.url`. A página é pública e genérica; não contém dados pessoais, links de aula nem materiais reservados.
+- Visitar a página **não comprova pagamento**. Não conta como venda e não envia emails. A validação real e a deduplicação continuam na automação existente.
+- Cada página tem narração, legendas e PDF no respetivo idioma. Vídeo de 32 segundos: 1920×1080 em computador, 1080×1920 em ecrãs até 640px. Sem reprodução automática; som após o aluno carregar em reproduzir. Mantém posição ao mudar orientação.
+- O PT usa os ficheiros aprovados, sem alteração. EN: voz Daniel, inglês britânico / ElevenLabs, os mesmos planos e montagem, texto adaptado e legendas sincronizadas.
+- Elegibilidade B: pagamento efetivamente concluído **depois de 2026-12-08T11:03:34Z**. Usar a data real de conclusão, nunca a data de receção da notificação ou de descoberta.
+- Não enviar aos alunos anteriores, não recuperar pagamentos antigos e não enviar um email separado com o vídeo ou a página. Quem só preencheu o formulário pode receber B quando fizer um novo pagamento elegível.
+- Deduplicar por participante, edição, pagamento e boas-vindas enviadas. Eventos repetidos e falhas no registo não autorizam reenvio. Sem prova da data, identidade ou ausência de envio anterior, registar pendência.
+- Antes de enviar, verificar disponibilidade pública da página, vídeo e PDF corretos. Não usar links privados nem prévias. Se o recurso estiver inacessível, registar bloqueio e avisar o titular.
+- Registar URL/idioma/versão dos recursos junto do envio no registo privado. Não colocar dados de alunos no GitHub.
+
+### Publicação técnica
+
+`node scripts/build-site.cjs` copia o site estático para `public/` e reconstitui os MP4 a partir de partes binárias versionadas em `source-media/`. Verifica tamanho e SHA-256 antes de publicar. As partes e o manifesto não são servidos pelo site; o aluno recebe um MP4 normal com suporte do alojamento a pedidos parciais. O formato em partes permite transferir os originais aprovados sem perda pelo conector. Não existem segredos ou dados de alunos no build.
+
+Testes: `node scripts/build-site.cjs`, `node --test tests/*.test.cjs`, `node --check academy/app.js`. A atualização do redirecionamento Stripe só se aplica após verificação pública do deploy. Preços, métodos de pagamento, impostos, termos e formulário não são alterados.
 
 ## Anexos e limites
 
 - One-pager PT revisto: `GALZV_Academy_Antes_da_Primeira_Aula_PT_v2.pdf`, guardado nos recursos privados. Deve manter data, seis aulas de duas horas, computador, internet, telemóvel/acesso a email de recuperação, ideia de projeto, contacto e envio posterior do acesso.
-- Para EN, usar uma versão equivalente verificada e guardada, com a data EN; enquanto não existir, preparar e verificar antes do envio. Não enviar a versão PT à turma EN.
+- Para EN, usar `GALZV_Academy_Before_Your_First_Class_EN.pdf`, início domingo 03/01/2027. Não enviar a versão PT à turma EN.
 - Não enviar manual, prompts, exercícios, slides, links de configuração ou materiais de aula antes da primeira sessão. O manual é entregue durante a aula.
 - Não pedir palavras-passe nem códigos. Não colocar dados de alunos em prompts de vídeo.
 - A autorização automática abrange apenas os dois emails acima. Segundo email com acesso, lembretes, reembolsos, alterações comerciais, produção de vídeo e despesas não estão incluídos.
