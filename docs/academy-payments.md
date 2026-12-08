@@ -1,8 +1,8 @@
 # GALZV Academy — inscrições e confirmação
 
-Atualizado em 7 de dezembro de 2026.
+Atualizado em 8 de dezembro de 2026.
 
-O Welcoming Master tem autorização do titular para enviar automaticamente dois tipos de email personalizados: formulário recebido → follow-up com inscrição/pagamento; pagamento validado → confirmação e boas-vindas com PDF. Não é necessária aprovação individual para estes dois modelos.
+O Welcoming Master tem autorização do titular para enviar automaticamente dois tipos de email personalizados: formulário recebido → follow-up com inscrição/pagamento; novo pagamento validado → confirmação e boas-vindas com PDF e vídeo final, conforme o corte temporal abaixo. Não é necessária aprovação individual para estes dois modelos.
 
 A execução está numa automação externa do ChatGPT, «GALZV — inscrições e boas-vindas», acionada por emails Gmail. Este site continua sem webhook Stripe e sem envio de confirmação no JavaScript. Esta alteração documenta o processo existente; não instala um serviço de email no site.
 
@@ -24,7 +24,7 @@ Estado verificado em 07/12/2026: automação externa ativa, sem horário periód
 | Sinal | Verificação obrigatória | Ação autorizada |
 | --- | --- | --- |
 | Formulário PT/EN recebido no Gmail da Academy | Origem do formulário, contacto válido, idioma, edição, pagamentos e envios anteriores | Um follow-up personalizado com link de pagamento |
-| Notificação Stripe recebida no mesmo Gmail | Pagamento real concluído, produto, valor/moeda, participante e eventual reembolso | Uma confirmação e boas-vindas com one-pager |
+| Notificação Stripe recebida no mesmo Gmail | Pagamento real concluído, produto, valor/moeda, participante e eventual reembolso | Uma confirmação e boas-vindas com one-pager e vídeo, apenas para pagamentos novos elegíveis |
 | Apenas telefone, identidade ambígua, falha ou situação fora dos modelos | Informação necessária e estado dos envios | Registar pendência e pedir intervenção ao titular |
 
 Os assuntos atuais são «GALZV Academy — pedido de informações PT» e «GALZV Academy — pedido de informações EN». Também são reconhecidos os assuntos antigos «Formação Galzu — pré-inscrição Iniciante» e respetiva variante EN.
@@ -49,7 +49,7 @@ A revisão comercial apenas analisa e assinala pendências. O Welcoming Master �
 
 1. Ler nome, email ou campo `contacto`, curso/idioma, preferência, projeto e autorização de contacto. O formulário atual contém um aviso de contacto sobre esta edição; não exigir um campo de consentimento antigo quando se usa o formulário atual.
 2. Usar o email fornecido pela própria pessoa, nunca o endereço automático do Web3Forms. Quando existir Reply-To, verificar a concordância. Se houver apenas telefone e nenhum email confirmado, registar a pendência; não adivinhar um email nem contactar por SMS/WhatsApp.
-3. Consultar o registo privado, os enviados e os pagamentos relevantes. Se já pagou, não pedir pagamento novamente; tratar o fluxo B apenas se faltarem as boas-vindas. Não contactar testes, quem cancelou ou pediu para não receber contacto.
+3. Consultar o registo privado, os enviados e os pagamentos relevantes. Se já pagou, não pedir pagamento novamente; tratar o fluxo B apenas se faltarem as boas-vindas e o pagamento for posterior ao corte temporal abaixo. Não contactar testes, quem cancelou ou pediu para não receber contacto.
 4. Enviar uma única mensagem por pessoa/edição/tipo, adaptada ao nome, idioma, ideia e dúvida concreta. Um formulário repetido não justifica repetir o follow-up.
 5. O formulário é um pedido de informação, não uma inscrição paga. Não prometer resultados específicos para o projeto nem confirmar horário ou vaga paga.
 
@@ -113,7 +113,7 @@ galzuconsult@gmail.com
 2. Se existir conversão de moeda, confirmar o preço base e os detalhes da transação. Não confundir o valor apresentado ao comprador com confirmação bancária.
 3. Associar o participante e o destinatário ao pagamento. O pagador e o aluno podem ser diferentes; resolver ambiguidades com o titular antes de enviar.
 4. Verificar os enviados e o registo por transação/sessão, participante, edição e tipo de mensagem. O formulário não é obrigatório para quem já pagou.
-5. Enviar a confirmação e o one-pager sem esperar pelo vídeo, horário definitivo ou sala. Não inventar horários ou links de aula. Tratar faturação pelo processo existente: este email não substitui a fatura.
+5. Para pagamentos elegíveis após o corte temporal abaixo, enviar a confirmação, o one-pager e o vídeo final aprovado, sem esperar por horário definitivo ou sala. Não inventar horários ou links de aula. Tratar faturação pelo processo existente: este email não substitui a fatura.
 6. Aplicar a secção de termos abaixo à versão efetivamente apresentada/aceite. Não atribuir aceitação retroativa. Se não for possível identificar a versão, enviar apenas a confirmação factual e o one-pager autorizados, sinalizando ao titular a pendência documental; isto não declara a obrigação documental cumprida.
 
 ### Modelo PT — confirmação e boas-vindas
@@ -127,6 +127,8 @@ Confirmo que recebemos o pagamento da tua inscrição de [valor e moeda verifica
 Começamos no [dia e data confirmados], com seis aulas online, em direto, de duas horas cada. [Se conhecida: Registei a tua preferência pelas [horário], hora de Lisboa.] Envio-te o horário definitivo e o link de acesso antes da primeira aula.
 
 Em anexo tens uma página com o essencial para chegares preparado. Não precisas de estudar, instalar aplicações ou comprar subscrições. Traz o computador e uma ideia que gostavas de pôr em prática, mesmo que ainda esteja pouco definida. O resto fazemos juntos na aula.
+
+Deixei-te também um pequeno vídeo de boas-vindas em anexo.
 
 Se tiveres alguma dúvida, responde a este email. Estou por aqui para ajudar.
 
@@ -149,12 +151,30 @@ We start on [verified day and date], with six live online sessions, two hours ea
 
 I've attached a one-page guide with what you need before we start. There's no need to study, install any apps or buy a subscription beforehand. Bring your computer and an idea you'd like to put into practice, even if it's still taking shape. We'll work through the rest together in class.
 
+I've also attached a short welcome video (in Portuguese).
+
 If you have any questions, just reply to this email. I'm happy to help.
 
 See you soon,  
 Filipe Catalão  
 GALZV Academy  
 galzuconsult@gmail.com
+
+## Vídeo final aprovado — apenas próximos pagamentos
+
+Versão aprovada em 08/12/2026: `GALZV_Academy_Boas_Vindas_PTPT_FINAL.mp4`, 32 segundos, 1920×1080, narração PT-PT. Enviar como anexo no mesmo email de boas-vindas, juntamente com o one-pager e os termos aplicáveis. Nunca usar a prévia V03, ficheiros editáveis ou links privados como substituto.
+
+- Elegibilidade: pagamento efetivamente concluído **depois de 2026-12-08T11:03:34Z** (11:03:34 em Lisboa). Usar a data real de conclusão, nunca a data de receção da notificação ou de descoberta.
+- Não enviar aos alunos anteriores, não recuperar pagamentos antigos e não enviar um email separado só com o vídeo. Um aviso atrasado de pagamento anterior ao corte não é elegível.
+- Um contacto que só preencheu o formulário pode receber o welcome completo quando fizer um novo pagamento elegível. O follow-up do formulário continua sem vídeo.
+- Deduplicar por participante, edição, pagamento e boas-vindas já enviadas. Eventos repetidos e falhas no registo não autorizam reenvio.
+- Se não for possível comprovar a data do pagamento, a identidade ou a ausência de envio anterior, registar pendência sem enviar.
+- PT: acrescentar «Deixei-te também um pequeno vídeo de boas-vindas em anexo.» EN: «I've also attached a short welcome video (in Portuguese).» O vídeo aprovado é PT-PT; não o apresentar como inglês nem gerar nova versão automaticamente.
+- Materializar o MP4 final a partir dos recursos persistentes privados; verificar nome, versão, integridade e tamanho. Usar anexos de ficheiro do conector Gmail, sem bytes embutidos no corpo. Confirmar que o total MIME estimado fica abaixo de 25 MB.
+- Se o vídeo não estiver disponível ou o total exceder o limite, não substituir pela prévia nem enviar confirmação incompleta: registar bloqueio e avisar o titular.
+- Registar versão/hash do vídeo e identificadores dos anexos no registo privado. Não colocar esses identificadores privados nem dados dos alunos no GitHub.
+
+Esta atualização configura os próximos envios; não executa envios nem pagamentos de teste. A ativação continua dependente dos eventos Gmail existentes e da validação do pagamento.
 
 ## Anexos e limites
 
