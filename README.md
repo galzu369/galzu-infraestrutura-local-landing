@@ -15,4 +15,4 @@ Verificação: `node --test tests/academy-checkout.test.cjs`.
 
 Academy (07/12/2026): termos e reembolsos PT/EN em [termos.html](termos.html), com [cópia da versão 1.0](legal/galzv-academy-termos-2026-12-07.txt) para anexar à confirmação de novas inscrições. Os direitos legais prevalecem sobre a política comercial; o procedimento consta de docs/academy-payments.md.
 
-Academy (08/12/2026): materiais das aulas 1 e 2 revistos, mantendo termos técnicos com explicações. [Registo de versões e hashes](docs/academy-materials-versions.json). Materiais completos e procedimento de boas-vindas atualizados nos recursos privados. Texto das páginas públicas alinhado; substituição dos PDFs públicos e do procedimento neste repositório pendente de autorização específica.
+Academy (08/12/2026): materiais das aulas 1 e 2 revistos, mantendo termos técnicos com explicações. [Registo de versões e hashes](docs/academy-materials-versions.json). Materiais completos e procedimento de boas-vindas atualizados nos recursos privados. Texto das páginas, PDFs públicos PT/EN e procedimento de emails alinhados após autorização específica do titular em 08/12/2026.
