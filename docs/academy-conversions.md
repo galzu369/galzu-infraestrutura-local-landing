@@ -9,6 +9,9 @@ Em 08/12, a produção estava no commit `d0f16cd`, sem webhook Stripe e sem vari
 O sandbox GALZV existe, mas a ligação Stripe desta sessão só expõe a conta real.
 Não foi feita cobrança de teste real, importação retroativa de vendas, alteração de links, inscrição, email ou anúncio.
 
+Atualização de infraestrutura em 08/12: organização **GALZV** criada no plano Free (`jjssyertioabbvhicysc`), por escolha expressa do titular. O navegador revelou também `galzu-lead-machine` (`shdtpakiuftaeulzzddz`), pausado na organização `galzu369`, partilhada com projetos BUCO; foi preservado. O conector Supabase continua limitado à organização BUCO e rejeita a criação em GALZV por falta de permissão.
+O formulário do projeto `galzv-academy-test` ficou preparado na região Europe, com Data API desativada e RLS automático ativo; **o projeto ainda não foi criado**, falta a definição privada da palavra-passe pelo titular. Não foram criadas tabelas nem contratados planos pagos.
+
 O V8 completo, voz, fecho, recursos de vídeo e páginas de boas-vindas mantêm-se intactos.
 São preservados os dois Payment Links atuais e os seus campos obrigatórios de horário/termos.
 O horário escolhido aplica-se às seis aulas. A medição não gere lotação nem envia emails.
