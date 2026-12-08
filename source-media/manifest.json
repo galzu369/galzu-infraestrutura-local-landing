@@ -1,0 +1,38 @@
+[
+  {
+    "output": "academy/boas-vindas/media/welcome-desktop.mp4",
+    "parts": [
+      "pt-desktop.mp4.part1",
+      "pt-desktop.mp4.part2"
+    ],
+    "bytes": 16735905,
+    "sha256": "b1628fd5f38fe82050fc50c21113329162b9bbbead2e9fd7c202c684ce3d0218"
+  },
+  {
+    "output": "academy/boas-vindas/media/welcome-mobile.mp4",
+    "parts": [
+      "pt-mobile.mp4.part1",
+      "pt-mobile.mp4.part2"
+    ],
+    "bytes": 12954822,
+    "sha256": "0875036f15514bd7afece1d12812d55b3e418da2bd1beccd295c7d0544e462bf"
+  },
+  {
+    "output": "academy/welcome/media/welcome-desktop.mp4",
+    "parts": [
+      "en-desktop.mp4.part1",
+      "en-desktop.mp4.part2"
+    ],
+    "bytes": 16654293,
+    "sha256": "16b8cbeadd706fc774aff8da19662683e734dc36fba7e6a62d330c59c9674a51"
+  },
+  {
+    "output": "academy/welcome/media/welcome-mobile.mp4",
+    "parts": [
+      "en-mobile.mp4.part1",
+      "en-mobile.mp4.part2"
+    ],
+    "bytes": 12957712,
+    "sha256": "d2e8fffe785fcb3b8368ac8b89a0e858a92c7769ab5b37e659c24818b9cf572e"
+  }
+]

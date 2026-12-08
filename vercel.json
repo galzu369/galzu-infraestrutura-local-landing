@@ -1,0 +1,8 @@
+{
+  "buildCommand": "node scripts/build-site.cjs",
+  "outputDirectory": "public",
+  "headers": [{
+    "source": "/academy/(.*)",
+    "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
+  }]
+}
