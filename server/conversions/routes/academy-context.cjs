@@ -11,9 +11,9 @@ module.exports=async (req,res)=>{
     let body;
     try { body=JSON.parse(bytes.toString('utf8')); } catch { return reply(res,400,{error:'invalid_request'}); }
     if(!body || body.consent!==true || body.consent_version!==cfg.consentVersion || !cfg.cohorts[body.language]) return reply(res,400,{error:'invalid_request'});
-    // Bound anonymous storage; hosting-layer rate limits should also be enabled.
-    const recent=await db.query("SELECT count(*)::int AS n FROM academy_measurement.contexts WHERE created_at>now()-interval '1 minute'");
-    if(recent.rows[0].n>=100) return reply(res,429,{error:'try_later'});
     return reply(res,200,await createContext(db,cfg,body,req.headers['user-agent']));
-  } catch { return reply(res,503,{error:'temporarily_unavailable'}); }
+  } catch (error) {
+    if(error.message==='context_rate_limit') return reply(res,429,{error:'try_later'});
+    return reply(res,503,{error:'temporarily_unavailable'});
+  }
 };

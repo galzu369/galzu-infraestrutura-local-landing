@@ -1,23 +1,14 @@
 # Academy — pagamento confirmado e medição de anúncios
 
-Preparação em 08/12/2026. **Não ativar anúncios com base apenas nos testes locais.**
+Atualização de 09/12/2026. **Não ativar anúncios antes de concluir a configuração live.**
 
 ## Estado e âmbito
 
-Esta alteração prepara código novo; não recupera nem presume pronto o antigo `academy_conversion`.
-Em 08/12, a produção estava no commit `d0f16cd`, sem webhook Stripe e sem variáveis Vercel.
-O sandbox GALZV existe, mas a ligação Stripe desta sessão só expõe a conta real.
-Não foi feita cobrança de teste real, importação retroativa de vendas, alteração de links, inscrição, email ou anúncio.
+O ensaio completo Stripe sandbox → registo único → Meta Test Events passou, incluindo reenvio sem duplicação. Evidência resumida em `docs/academy-test-progress.md`. O webhook de teste foi desativado, os interruptores Preview estão em false e a chave temporária Vercel foi revogada.
 
-Atualização de infraestrutura em 08/12: organização **GALZV** criada no plano Free (`jjssyertioabbvhicysc`), por escolha expressa do titular. O navegador revelou também `galzu-lead-machine` (`shdtpakiuftaeulzzddz`), pausado na organização `galzu369`, partilhada com projetos BUCO; foi preservado. O conector Supabase continua limitado à organização BUCO e rejeita a criação em GALZV por falta de permissão.
-O projeto `galzv-academy-test` foi criado em 08/12, depois de o titular definir a palavra-passe e pedir a submissão do formulário: ID `fyiytewlipqdgpjaiidg`, região `eu-north-1` (Stockholm), plano Free, Data API desativada e RLS automático ativo. Estado `Healthy` confirmado. Aplicado `server/conversions/schema.sql` pelo editor SQL após confirmar a ausência de tabelas de aplicação. Criadas cinco tabelas privadas com RLS. Teste transacional na base alojada confirmou: cinco tabelas protegidas, ausência de USAGE para anon/authenticated, bloqueio de sessão e PaymentIntent duplicados e rejeição de estado inválido da fila. ROLLBACK removeu o ensaio; contagem final de compras: zero. Não foram contratados planos pagos. O conector ainda não tem acesso a esta organização/projeto; o navegador permitiu a migração e os testes.
-O Preview Vercel do commit `382d764c` ficou `BLOCKED` por exigir commits verificados. Resolvido com commit pelo GitHub (`ea77b364`): deployment `dpl_H1qg4ZkZ6D5R8zREtYL9D66vQ65H` confirmado `READY`, preservando a proteção. Consulta autenticada a `/api/academy-config` respondeu 200, `enabled:false`, `mode:test`. Produção não alterada.
+O titular autorizou reutilizar o projeto GALZV atual no plano Free, sem novos custos. Foram criados dois espaços privados: `academy_measurement` para testes e `academy_live` para pagamentos reais. A verificação na base alojada confirmou dez tabelas com RLS, uma compra fictícia no teste, zero compras em produção e ausência de acesso cruzado entre os dois papéis de aplicação. Os papéis foram criados com NOLOGIN, sem privilégios administrativos; ainda falta configurar credenciais próprias e testar as ligações efetivas na Vercel.
 
-Sandbox Stripe preparado: produto `prod_VlzQS50m9BnovE`, preço `price_1UkRRw2fERZEtVckMBbMZ2Oi` (18000 cêntimos, 180 EUR), Payment Link `plink_1UkRTE2fERZEtVckbSkAT8i6`, URL `https://buy.stripe.com/test_8x2dR2eZzh1Wa0j6hO1B600`. Quantidade fixa 1; dropdown obrigatório `horriopreferidohoradelisboa`, valores `10h12h`, `16h18h`, `20h22h`; `livemode:false` verificado no objeto Stripe. Confirmação identifica explicitamente o ensaio. Termos e fatura PDF não estão ativos neste link fictício; os links reais mantêm a configuração original. Nenhum checkout de teste foi ainda concluído.
-
-Vercel: sete variáveis não secretas criadas exclusivamente no Preview do ramo `codex/academy-purchase-measurement` (modo/conta/link de teste, origem, versão API Meta e os dois interruptores em false). A origem preparada é o alias `https://galzu-infraestrutura-local-landing-git-c-78ee35-galzus-projects.vercel.app`. Faltam ligação protegida à base, chave Stripe, segredo webhook, dataset/token/código Test Events e data de corte.
-
-Meta: portefólio Galzu `1458578375947047` inspecionado; nenhum dataset/píxel existente. O formulário `GALZV Academy — Web` está preparado, sem associação automática de todos os datasets, aguardando autorização dos Termos das Ferramentas de Negócios. A app antiga `Galzu Lead Finder` (`901524076066671`) não é o dataset web da Academy. A chave de leitura Stripe do sandbox também está preparada, ainda não criada, aguardando autorização de criação e armazenamento na Vercel.
+A integração permanece no PR de medição. O código passa 44 testes locais. Produção ainda não está operacional: faltam credenciais live, webhook live, publicação validada e agendamento da minimização de dados. A página Stripe de chaves apresentou erro de serviço nesta sessão. Não foi feita cobrança artificial real, importação retroativa de vendas, alteração de inscrições ou ativação de anúncios.
 
 O V8 completo, voz, fecho, recursos de vídeo e páginas de boas-vindas mantêm-se intactos.
 São preservados os dois Payment Links atuais e os seus campos obrigatórios de horário/termos.
@@ -50,14 +41,16 @@ O máximo de seis alunos por horário continua a exigir reconciliação e pausa 
 
 ## Configuração protegida
 
-Usar uma base Postgres dedicada à Academy, separada dos projetos BUCO. Testes e produção devem ter bases e chaves diferentes.
-As tabelas ficam no schema privado `academy_measurement`, com RLS e sem acesso PUBLIC/anon. O runtime precisa de uma ligação de servidor com acesso a esse schema; nunca colocar a ligação ou uma chave administrativa no navegador. Manter TLS com validação de certificado.
+Usar o projeto GALZV atual, separado dos projetos BUCO. Testes usam `academy_measurement` e o papel `academy_test_app`; produção usa `academy_live` e `academy_live_app`. As chaves Stripe, segredos webhook e palavras-passe são próprios de cada ambiente. Não há novo projeto nem subscrição paga.
+As dez tabelas privadas têm RLS. Cada papel acede apenas ao seu schema, sem privilégios administrativos ou de proprietário. A restrição `mode_boundary` impede gravar compras live no teste e vice-versa. A configuração Vercel recusa credenciais administrativas, live em Preview e teste em Production. Manter TLS com CA verificada; segredos nunca vão para o navegador.
+Antes do arranque, substituir a credencial administrativa do Preview pelo papel de teste e retirar o acesso de deployments antigos que ainda tenham capturado essa credencial. Criar os acessos de produção apenas com o âmbito necessário.
 
 | Variável | Finalidade |
 | --- | --- |
 | `ACADEMY_MEASUREMENT_ENABLED` | `false` por defeito; ativa serviço e opção de consentimento |
 | `META_DELIVERY_ENABLED` | `false` por defeito; interruptor separado de envio |
-| `DATABASE_URL` | Ligação Postgres protegida, com pool adequado a serverless |
+| `DATABASE_URL` | Ligação Postgres do papel do ambiente, com pool adequado a serverless |
+| `PGPASSWORD`, `DATABASE_CA_CERT` | Palavra-passe sensível do papel e certificado CA público para TLS verificado |
 | `STRIPE_MODE` | `test` ou `live`; nunca chave live em Preview |
 | `STRIPE_ACCOUNT_ID` | Conta exata do ambiente; validada pela API |
 | `STRIPE_API_KEY` | Chave restrita, só leitura de conta, sessões/line items, PaymentIntents e Charges |
@@ -72,7 +65,7 @@ As tabelas ficam no schema privado `academy_measurement`, com RLS e sem acesso P
 
 Valores sensíveis devem ser configurados como **Sensitive** na Vercel, sem logs nem commits.
 Aplicar `npm run db:migrate` apenas na base selecionada, com `ACADEMY_DB_MIGRATION_CONFIRMED=true`. A migração não é executada automaticamente pelo build.
-Configurar rate limit de alojamento para `/api/academy-context`; o código limita o volume recente, mas isso não substitui proteção contra abuso na infraestrutura.
+A criação de contextos tem limite transacional de 100 por minuto, serializado na base para impedir ultrapassagem por concorrência. Proteções do alojamento continuam úteis contra abuso antes de chegar à base; não contratar opções pagas sem autorização.
 
 ### Links reais verificados, a preservar
 
@@ -117,7 +110,7 @@ Rever diariamente `pending`, `rejected`, `uncertain`, `expired` e pagamentos sem
 Separar nos relatórios: pagamentos confirmados únicos, origem observada por UTM, atribuição reportada pelo Ads Manager, origem desconhecida e reembolsos. Receção CAPI não comprova que um anúncio gerou a venda.
 O inscrito anterior não é automaticamente atribuído aos anúncios nem é importado por esta alteração.
 
-A referência de consentimento expira após 30 dias. Preparar rotina de minimização antes do arranque: apagar contextos expirados; remover `user_data` da fila resolvida após o prazo operacional definido (proposta: 30 dias); conservar IDs, recibos técnicos e valores necessários à reconciliação. Pedidos de retirada/eliminação recebidos por email exigem suspender a entrada pendente e tratar os dados já enviados conforme as ferramentas Meta disponíveis. Não declarar implementada uma rotina automática de retenção que ainda não foi configurada.
+A referência de consentimento expira após 30 dias. A função `minimize_data()` foi criada em cada schema e testada localmente: apaga contextos expirados, classifica envios interrompidos e pendentes antigos, remove `user_data` da fila resolvida após 30 dias e conserva IDs, recibos técnicos e valores de reconciliação. Ainda falta agendar a sua execução diária antes do arranque. O SQL reproduzível, sem palavras-passe, está em `server/conversions/provisioning.cjs`. Pedidos de retirada/eliminação recebidos por email exigem suspender a entrada pendente e tratar os dados já enviados conforme as ferramentas Meta disponíveis. Não declarar implementada uma rotina automática de retenção que ainda não foi configurada.
 
 ## Orçamento do teste V8
 

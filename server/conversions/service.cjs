@@ -2,7 +2,8 @@
 const { createHash, randomBytes } = require('node:crypto');
 const hash = value => createHash('sha256').update(value).digest('hex');
 const objectId = value => typeof value === 'string' ? value : value?.id;
-const S = 'academy_measurement';
+// Schema selection is derived from Stripe mode, never from request data.
+const schemaFor = (cfg = {}) => cfg.mode === 'live' || cfg.livemode === true ? 'academy_live' : 'academy_measurement';
 const UTM = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
 const safeText = (value, max = 150) => typeof value === 'string' && /^[a-zA-Z0-9_.-]+$/.test(value) ? value.slice(0, max) : null;
 
@@ -14,6 +15,7 @@ async function transaction(db, fn) {
 }
 
 async function createContext(db, cfg, body, agent) {
+  const S = schemaFor(cfg);
   const cohort = cfg.cohorts[body.language];
   if (!cohort || body.consent !== true || body.consent_version !== cfg.consentVersion) throw new Error('invalid_context');
   const source = {};
@@ -23,7 +25,13 @@ async function createContext(db, cfg, body, agent) {
   if (/^fb\.\d\.\d{13}\.[a-zA-Z0-9_-]+$/.test(body.fbc || '') && body.fbc.length <= 512) user.fbc = body.fbc;
   if (/^fb\.\d\.\d{13}\.\d+$/.test(body.fbp || '') && body.fbp.length <= 128) user.fbp = body.fbp;
   const ref = randomBytes(32).toString('hex');
-  await db.query(`INSERT INTO ${S}.contexts(reference_hash,cohort,consent_version,source,user_data) VALUES($1,$2,$3,$4,$5)`, [hash(ref),cohort.cohort,cfg.consentVersion,source,user]);
+  await transaction(db, async c => {
+    // Serialize the quota check with insertion, including concurrent requests.
+    await c.query(`LOCK TABLE ${S}.contexts IN SHARE ROW EXCLUSIVE MODE`);
+    const recent = await c.query(`SELECT count(*)::int AS n FROM ${S}.contexts WHERE created_at>now()-interval '1 minute'`);
+    if (recent.rows[0].n >= 100) throw new Error('context_rate_limit');
+    await c.query(`INSERT INTO ${S}.contexts(reference_hash,cohort,consent_version,source,user_data) VALUES($1,$2,$3,$4,$5)`, [hash(ref),cohort.cohort,cfg.consentVersion,source,user]);
+  });
   const url = new URL(cohort.url);
   url.searchParams.set('client_reference_id', ref);
   for (const [key,value] of Object.entries(source)) url.searchParams.set(key,value);
@@ -38,6 +46,7 @@ function minorUnits(currency) {
 }
 
 async function recordPurchase(db, cfg, event, session, lineItems, charge) {
+  const S = schemaFor(cfg);
   const cohort = Object.values(cfg.cohorts).find(c => c.linkId === objectId(session.payment_link));
   if (!cohort) return { ignored: 'unrelated_link' };
   if (session.livemode !== cfg.livemode) throw new Error('mode_mismatch');
@@ -87,7 +96,8 @@ async function recordPurchase(db, cfg, event, session, lineItems, charge) {
   });
 }
 
-async function recordRefund(db, charge) {
+async function recordRefund(db, charge, cfg = {}) {
+  const S = schemaFor(cfg);
   const pi = objectId(charge.payment_intent);
   if (!pi) return;
   return transaction(db, async c => {
@@ -100,6 +110,7 @@ async function recordRefund(db, charge) {
 }
 
 async function deliver(db, cfg, send = fetch, now = Math.floor(Date.now()/1000)) {
+  const S = schemaFor(cfg);
   if (!cfg.metaEnabled) return { disabled:true };
   // A crash after sending must not trigger an automatic resend: same-source CAPI
   // retries are not assumed to be deduplicated by Meta. Reconcile uncertain manually.
@@ -124,4 +135,4 @@ async function deliver(db, cfg, send = fetch, now = Math.floor(Date.now()/1000))
   await db.query(`UPDATE ${S}.outbox SET state=$2,receipt=$3,updated_at=now() WHERE session_id=$1 AND state='sending'`, [row.session_id,state,receipt]);
   return { state };
 }
-module.exports = { hash, objectId, transaction, createContext, recordPurchase, recordRefund, deliver, minorUnits };
+module.exports = { schemaFor, hash, objectId, transaction, createContext, recordPurchase, recordRefund, deliver, minorUnits };

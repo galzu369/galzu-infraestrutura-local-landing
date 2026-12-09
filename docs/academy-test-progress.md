@@ -23,3 +23,12 @@ Ensaio concluído em 9 de dezembro de 2026. Registo sem credenciais, identificad
 A integração permanece no PR de medição, sem integração em produção. Preparar e validar configuração live e publicação antes de contar pagamentos reais. Preservar inscrições, links existentes e Builder V8. Visitas às boas-vindas não são vendas; a inscrição anterior não é atribuída a anúncios.
 
 Nenhum anúncio foi ativado. Orçamento autorizado para futuro arranque: máximo total de 40 EUR nas primeiras 48 horas, excluindo 01h00–07h00 Europe/Lisbon, com paragem para análise. Sem prolongamento automático.
+
+## Separação para produção — 9 de dezembro
+
+- Reutilização do projeto GALZV atual autorizada, sem subscrição ou novo projeto.
+- Schema live criado com cinco tabelas, RLS e restrição de modo. Schema de teste e respetiva evidência preservados.
+- Papéis distintos de aplicação criados com NOLOGIN; sem privilégios administrativos e sem acesso cruzado. Credenciais ainda por configurar.
+- Consulta na base alojada: 10 tabelas protegidas; live=0 compras; test=1 compra; acessos cruzados=false; login/privilégios administrativos=false.
+- 44 testes locais passaram, incluindo separação por papel, rejeição de modo errado, minimização de dados e limite de contextos.
+- Funções de minimização criadas, ainda sem agendamento. Configuração e publicação live permanecem pendentes.

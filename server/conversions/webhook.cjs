@@ -24,7 +24,7 @@ async function processEvent(db,stripe,cfg,event){
     if(!pi) return {ignored:'unrelated_refund'};
     const sessions=await stripe.checkout.sessions.list({payment_intent:pi,limit:10});
     if(!sessions.data.some(s=>Object.values(cfg.cohorts).some(c=>c.linkId===objectId(s.payment_link)))) return {ignored:'unrelated_refund'};
-    await recordRefund(db,charge);
+    await recordRefund(db,charge,cfg);
     return {refund:true};
   }
   // Failed, pending, expired and success-page requests never create purchases.

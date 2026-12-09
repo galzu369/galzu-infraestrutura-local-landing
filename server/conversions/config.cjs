@@ -13,6 +13,13 @@ function config(env = process.env) {
     if (!Number.isFinite(start)) throw new Error('invalid_start');
     if (!new RegExp(`^[rs]k_${mode}_`).test(env.STRIPE_API_KEY)) throw new Error('key_mode_mismatch');
     if (env.VERCEL_ENV === 'preview' && mode === 'live') throw new Error('live_key_in_preview');
+    if (env.VERCEL_ENV === 'production' && mode !== 'live') throw new Error('test_mode_in_production');
+    if (env.VERCEL_ENV) {
+      const expectedRole = mode === 'live' ? 'academy_live_app' : 'academy_test_app';
+      const databaseUser = decodeURIComponent(new URL(env.DATABASE_URL).username).split('.')[0];
+      if (databaseUser !== expectedRole) throw new Error('database_role_mismatch');
+      if (!env.DATABASE_CA_CERT) throw new Error('database_ca_required');
+    }
     const origin = new URL(env.APP_ORIGIN);
     if (origin.protocol !== 'https:' || origin.origin !== env.APP_ORIGIN) throw new Error('invalid_origin');
     if (!Object.keys(cohorts).length) throw new Error('missing_cohorts');
