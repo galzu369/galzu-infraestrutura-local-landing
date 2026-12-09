@@ -32,3 +32,7 @@ Nenhum anúncio foi ativado. Orçamento autorizado para futuro arranque: máximo
 - Consulta na base alojada: 10 tabelas protegidas; live=0 compras; test=1 compra; acessos cruzados=false; login/privilégios administrativos=false.
 - 44 testes locais passaram, incluindo separação por papel, rejeição de modo errado, minimização de dados e limite de contextos.
 - Funções de minimização criadas, ainda sem agendamento. Configuração e publicação live permanecem pendentes.
+
+## Configuração Vercel preparada
+
+Oito variáveis não secretas foram guardadas exclusivamente em Production: modo live, conta real, origem, links existentes, dataset e versão Meta. Medição e entrega permanecem em false. A configuração ainda não recebe pagamentos reais; faltam os segredos e a validação do webhook live.
