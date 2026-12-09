@@ -3,10 +3,21 @@ const Stripe = require('stripe');
 const { Pool } = require('pg');
 const { config } = require('./config.cjs');
 let pool, stripe, verifiedAccount;
+function databaseOptions(env = process.env) {
+  if (!env.DATABASE_CA_CERT) return { connectionString: env.DATABASE_URL };
+  const url = new URL(env.DATABASE_URL);
+  // pg's connection-string SSL settings override the explicit ssl object.
+  // With a supplied CA, require full verification and prevent that override.
+  for (const key of ['sslmode', 'sslcert', 'sslkey', 'sslrootcert', 'ssl', 'uselibpqcompat']) {
+    if (url.searchParams.has(key) && !(key === 'sslmode' && url.searchParams.get(key) === 'verify-full')) throw new Error('conflicting_database_tls');
+    url.searchParams.delete(key);
+  }
+  return { connectionString: url.toString(), ssl: { ca: env.DATABASE_CA_CERT, rejectUnauthorized: true } };
+}
 function runtime() {
   const cfg = config();
   if (!cfg.enabled) return { cfg };
-  pool ||= new Pool({ connectionString:process.env.DATABASE_URL, max:3, connectionTimeoutMillis:5000, idleTimeoutMillis:10000 });
+  pool ||= new Pool({ ...databaseOptions(), max:3, connectionTimeoutMillis:5000, idleTimeoutMillis:10000 });
   stripe ||= new Stripe(process.env.STRIPE_API_KEY, { apiVersion:'2026-11-18.endive', maxNetworkRetries:2, timeout:10000 });
   return { cfg, db:pool, stripe };
 }
@@ -31,4 +42,4 @@ function reply(res, status, data) {
   res.setHeader('Content-Type','application/json');
   res.end(JSON.stringify(data));
 }
-module.exports={ runtime, checkAccount, rawBody, reply };
+module.exports={ runtime, databaseOptions, checkAccount, rawBody, reply };
