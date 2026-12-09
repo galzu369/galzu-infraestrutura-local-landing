@@ -15,7 +15,7 @@ Ensaio concluído em 9 de dezembro de 2026. Registo sem credenciais, identificad
 
 - Webhook sandbox desativado após a validação.
 - Chave temporária de bypass Vercel revogada; autenticação do Preview mantida.
-- Flags de medição e entrega Meta repostas em false no Preview; redeploy de encerramento preparado.
+- Flags de medição e entrega Meta repostas em false no Preview; redeploy de encerramento concluído com estado READY e alias Preview atualizado.
 - Evidência de teste preservada, sem apagar registos.
 
 ## Antes de produção e publicidade
