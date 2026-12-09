@@ -1,18 +1,25 @@
-# Academy — estado dos testes
+# Academy — validação sandbox
 
+Ensaio concluído em 9 de dezembro de 2026. Registo sem credenciais, identificadores internos ou endpoints.
 
-Registo sem identificadores de contas, projetos, endpoints ou credenciais.
+## Resultado confirmado
 
+- Checkout Stripe sandbox concluído: 180 EUR fictícios, turma PT de 2 de janeiro de 2027, horário 10h–12h. Nenhuma cobrança real ou inscrição real criada.
+- Webhook assinado recebido no Preview protegido: HTTP 200, recorded=true.
+- Base: exatamente uma compra e uma entrada de entrega; modo test confirmado. Origem preservada: utm_source=integration_test, utm_medium=qa, utm_campaign=academy_purchase_validation, classificada como observed_source. Isto não é atribuição a anúncios.
+- API de Conversões da Meta: events_received=1; estado sent; uma tentativa. Gestor de Eventos / Testar eventos mostrou Compra processada, servidor, value=180 e currency=EUR.
+- Reenvio manual do mesmo evento Stripe: HTTP 200, duplicate=true. Nova consulta confirmou uma compra, uma entrada de entrega e uma única tentativa Meta.
+- Ligação à base com TLS e CA verificados. Chave Stripe sandbox limitada a leitura; credenciais guardadas apenas no Preview do ramo de medição. 40 testes locais passaram.
 
-- Base de testes criada; cinco tabelas privadas e ensaio transacional de duplicados concluídos.
-- Dataset dedicado da Academy criado na Meta, sem associação a contas de outros negócios.
-- Chave Stripe sandbox limitada a leitura e token da API de Conversões guardados como segredos apenas no Preview do ramo de medição.
-- Palavra-passe corrigida pelo utilizador. Teste alojado concluído: ligação TLS à base válida, zero compras e zero eventos pendentes; chave Stripe válida e conta sandbox confirmada.
-- Corrigida a configuração do cliente PostgreSQL para conservar a CA; 40 testes locais passaram.
-- Acrescentado diagnóstico de leitura para verificar a base e a conta Stripe, restrito ao Preview em modo test.
-- Medição e entrega Meta permanecem desativadas.
-- Webhook preparado no dashboard para checkout confirmado, sucesso assíncrono e reembolso, ainda não criado. Código Meta Test Events confirmado. Pendente autorização específica para acesso temporário da Stripe ao Preview protegido, seguida da criação do webhook e checkout completo com validação de origem e repetição do evento. Revogar o acesso temporário após os testes.
-- Ainda não foi confirmado qualquer Purchase de teste na Meta. Testes locais não equivalem à validação completa.
-- Não ativar anúncios, não atribuir a inscrição anterior aos anúncios e preservar os links de pagamento existentes.
-- Orçamento autorizado: máximo total de 40 EUR nas primeiras 48 horas, excluindo 01h00–07h00 Europe/Lisbon, com paragem para análise. Campanha ainda não ativada.
+## Encerramento do ensaio
 
+- Webhook sandbox desativado após a validação.
+- Chave temporária de bypass Vercel revogada; autenticação do Preview mantida.
+- Flags de medição e entrega Meta repostas em false no Preview; redeploy de encerramento preparado.
+- Evidência de teste preservada, sem apagar registos.
+
+## Antes de produção e publicidade
+
+A integração permanece no PR de medição, sem integração em produção. Preparar e validar configuração live e publicação antes de contar pagamentos reais. Preservar inscrições, links existentes e Builder V8. Visitas às boas-vindas não são vendas; a inscrição anterior não é atribuída a anúncios.
+
+Nenhum anúncio foi ativado. Orçamento autorizado para futuro arranque: máximo total de 40 EUR nas primeiras 48 horas, excluindo 01h00–07h00 Europe/Lisbon, com paragem para análise. Sem prolongamento automático.
