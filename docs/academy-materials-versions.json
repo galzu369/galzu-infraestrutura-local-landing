@@ -1,0 +1,83 @@
+{
+  "updated": "2026-12-08",
+  "scope": "Aulas 1 e 2: materiais V2; Program Master v1.3; prompts v1.1; preparação PT v3 e EN v2",
+  "storage": "Materiais pedagógicos completos mantidos nos recursos privados. Este registo não os publica.",
+  "files": [
+    {
+      "file": "GALZV_S01_Slides_V2.pdf",
+      "sha256": "da7b0096b04100a64441c1c981d81db6819193b735e4fae2467f931968a8c6d5",
+      "bytes": 572764
+    },
+    {
+      "file": "GALZV_S01_Manual_Aluno_V2.pdf",
+      "sha256": "eecf627adab51417dac49b8d7a6c46e664d56bee21ca95852c4e59b6e2ecc64b",
+      "bytes": 861204
+    },
+    {
+      "file": "GALZV_S01_Guiao_Formador_V2.pdf",
+      "sha256": "17aaeb562704f021d55649d94273ccb0b6fecbb02d04251c43289b8ea31405e7",
+      "bytes": 1333401
+    },
+    {
+      "file": "GALZV_S02_Slides_V2.pdf",
+      "sha256": "c07e0d3200ba39471339578736d3654da2246016ee50b7ba40a4057588c02402",
+      "bytes": 902781
+    },
+    {
+      "file": "GALZV_S02_Manual_Aluno_V2.pdf",
+      "sha256": "cc08aa5892352bd8616f2ccbe05e82268fbb2ada7fe57f8e6c743630ac0dad61",
+      "bytes": 494960
+    },
+    {
+      "file": "GALZV_S02_Guiao_Formador_V2.pdf",
+      "sha256": "4a6f30afa456de9a4ad30e4db77a98955faa4f303d7f4a32ee92c4e1ce78dd57",
+      "bytes": 843700
+    },
+    {
+      "file": "GALZV_S01_Slides_V2.pptx",
+      "sha256": "f19dea0b9329dae23701ede84a5149a972f6305327f86ac929048feb940baa43",
+      "bytes": 454945
+    },
+    {
+      "file": "GALZV_S02_Slides_V2.pptx",
+      "sha256": "3c25557bf940ee0ce5eef69495623df84c252779acc7a16360f225726dcdebeb",
+      "bytes": 65109
+    },
+    {
+      "file": "GALZV_ACADEMY_INICIANTE_PROGRAM_MASTER_v1.3.md",
+      "sha256": "d2220cb6d018c0f9c53b5bd310b6cd2491f0975f94c70c06e3403b46cd269c79",
+      "bytes": 13494
+    },
+    {
+      "file": "GALZV_ACADEMY_S01_GUIAO_MESTRE_V2.md",
+      "sha256": "3749396458433b054621f95810419d175f25c5f1fd0e230f2f23ffbb8796bcc7",
+      "bytes": 26364
+    },
+    {
+      "file": "GALZV_ACADEMY_S02_PROJECT_DESIGN_V2.md",
+      "sha256": "5a12185d5435f3c07b7e184c776613cdb6e7f9f023a79f8d80b167619c50632b",
+      "bytes": 9301
+    },
+    {
+      "file": "GALZV_ACADEMY_AGENT_ARCHITECTURE_AND_PROMPTS_v1.1.md",
+      "sha256": "8f47785b7e61b368925a2ded9c48c0f3a899b55cf56aba113d3e37cc29824d0e",
+      "bytes": 24707
+    },
+    {
+      "file": "GALZV_Academy_Antes_da_Primeira_Aula_PT_v3.pdf",
+      "sha256": "0e38f6a30e10987e2a2674898a33e16bbce4687d0f917dabab6565e847ee6f98",
+      "bytes": 399220
+    },
+    {
+      "file": "GALZV_Academy_Before_Your_First_Class_EN_v2.pdf",
+      "sha256": "1624ab2fb528fb7c5b6c490c36bb2ee90a10764baa20424ca9f6ccbad3e9fbf9",
+      "bytes": 378673
+    }
+  ],
+  "publication_status": {
+    "lesson_materials": "Updated in private storage; not published in this repository.",
+    "welcome_html": "Guided preparation update in this change.",
+    "welcome_pdf": "PT v3 and EN v2 published at the existing URLs after explicit owner approval on 2026-12-08.",
+    "email_procedure": "Public preparation guidance aligned with private canonical procedure after explicit owner approval on 2026-12-08."
+  }
+}
