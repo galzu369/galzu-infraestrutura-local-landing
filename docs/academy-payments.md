@@ -4,7 +4,7 @@ Atualizado em 8 de dezembro de 2026.
 
 O Welcoming Master tem autorização do titular para enviar automaticamente dois tipos de email personalizados: formulário recebido → follow-up com inscrição/pagamento; novo pagamento validado → confirmação e boas-vindas com PDF e link para a página de boas-vindas, conforme o corte temporal abaixo. Não é necessária aprovação individual para estes dois modelos.
 
-A execução está numa automação externa do ChatGPT, «GALZV — inscrições e boas-vindas», acionada por emails Gmail. Este site continua sem webhook Stripe e sem envio de confirmação no JavaScript. Esta alteração documenta o processo existente; não instala um serviço de email no site.
+A execução está numa automação externa do ChatGPT, «GALZV — inscrições e boas-vindas», acionada por emails Gmail. O envio de emails mantém-se nesta automação externa. A integração de medição Stripe→Meta está em preparação, conforme `docs/academy-conversions.md`; não instala outro serviço de email nem conta visitas como pagamentos.
 
 ## Edição e canais
 
@@ -13,7 +13,7 @@ A execução está numa automação externa do ChatGPT, «GALZV — inscrições
 | Português | https://www.galzu.pro/formacao.html | [180 EUR na Stripe](https://buy.stripe.com/bJe00jbjc2DndEEbwefYY00) | Sábado, 2 de janeiro de 2027 |
 | English | https://www.galzu.pro/training.html | [180 EUR on Stripe](https://buy.stripe.com/14A8wPcng5Pz588asafYY01) | Sunday, 3 January 2027 |
 
-Cada turma tem seis sessões online de duas horas. Horários possíveis: 10h–12h, 16h–18h e 20h–22h, hora de Lisboa. Uma preferência não garante esse horário. O horário é apurado com os participantes; conflitos são tratados individualmente, sem prometer alterações ou decisões de reembolso. As turmas realizam-se mesmo com um aluno, até ao máximo de seis por turma.
+Cada turma tem seis sessões online de duas horas. Horários possíveis: 10h–12h, 16h–18h e 20h–22h, hora de Lisboa. No checkout, o aluno escolhe o horário das suas seis aulas. Uma preferência indicada apenas no formulário de informações não reserva uma vaga nem substitui essa escolha. As turmas realizam-se mesmo com um aluno, até ao máximo de seis por turma.
 
 Antes de cada envio, confirmar edição, idioma, preço, disponibilidade e link ativo. Não promover uma edição iniciada, encerrada ou lotada. A conta de leitura/envio é galzuconsult@gmail.com. Os identificadores de conta, automação, alunos, transações e mensagens ficam em documentação privada.
 
@@ -68,7 +68,7 @@ O Curso de IA para Iniciantes começa no [dia e data confirmados] e inclui seis 
 Para concluíres a inscrição, podes fazer o pagamento por aqui:
 Concluir a inscrição e pagar — GALZV Academy: [link ativo da turma]
 
-[Se indicada: Registei a tua preferência por [dia/horário], hora de Lisboa.] O horário definitivo será confirmado antes do início.
+[Se indicada: Registei a tua preferência por [dia/horário], hora de Lisboa.] No checkout escolhes o horário que se mantém nas seis aulas.
 
 Assim que o pagamento estiver validado, envio-te a confirmação da inscrição e o essencial para preparares a primeira aula.
 
@@ -96,7 +96,7 @@ The AI Beginners course starts on [verified day and date] and includes six live 
 You can complete your enrolment and payment here:
 Enrol and pay — GALZV Academy: [active link for the English group]
 
-[If known: I've noted your preferred time, [day/time], Lisbon time.] The final schedule will be confirmed before we start.
+[If known: I've noted your preferred time, [day/time], Lisbon time.] At checkout you choose the class time that applies to all six sessions.
 
 Once your payment has been verified, I'll send your enrolment confirmation and a short guide to help you prepare for the first session.
 
@@ -113,7 +113,7 @@ galzuconsult@gmail.com
 2. Se existir conversão de moeda, confirmar o preço base e os detalhes da transação. Não confundir o valor apresentado ao comprador com confirmação bancária.
 3. Associar o participante e o destinatário ao pagamento. O pagador e o aluno podem ser diferentes; resolver ambiguidades com o titular antes de enviar.
 4. Verificar os enviados e o registo por transação/sessão, participante, edição e tipo de mensagem. O formulário não é obrigatório para quem já pagou.
-5. Para pagamentos elegíveis após o corte temporal abaixo, enviar a confirmação, o one-pager e o vídeo final aprovado, sem esperar por horário definitivo ou sala. Não inventar horários ou links de aula. Tratar faturação pelo processo existente: este email não substitui a fatura.
+5. Para pagamentos elegíveis após o corte temporal abaixo, enviar a confirmação, o one-pager e o vídeo final aprovado, sem esperar pelo link da sala. Confirmar no pagamento o horário escolhido; se faltar, tratar essa pendência individualmente. Não inventar horários ou links de aula. Tratar faturação pelo processo existente: este email não substitui a fatura.
 6. Aplicar a secção de termos abaixo à versão efetivamente apresentada/aceite. Não atribuir aceitação retroativa. Se não for possível identificar a versão, enviar apenas a confirmação factual e o one-pager autorizados, sinalizando ao titular a pendência documental; isto não declara a obrigação documental cumprida.
 
 ### Modelo PT — confirmação e boas-vindas
@@ -124,7 +124,7 @@ Olá, [nome]!
 
 Confirmo que recebemos o pagamento da tua inscrição de [valor e moeda verificados] no Curso de IA para Iniciantes, em português. Bem-vindo à GALZV Academy!
 
-Começamos no [dia e data confirmados], com seis aulas online, em direto, de duas horas cada. [Se conhecida: Registei a tua preferência pelas [horário], hora de Lisboa.] Envio-te o horário definitivo e o link de acesso antes da primeira aula.
+Começamos no [dia e data confirmados], com seis aulas online, em direto, de duas horas cada. [Se confirmado no pagamento: O horário escolhido é [horário], hora de Lisboa, para as seis aulas.] Envio-te o link de acesso antes da primeira aula.
 
 Em anexo tens uma página com o essencial para chegares preparado. Não precisas de estudar nem de comprar subscrições. Antes da aula, confirmamos contigo os acessos necessários e orientamos as instalações, se forem precisas. Traz o computador e uma ideia que gostavas de pôr em prática, mesmo que ainda esteja pouco definida. A preparação técnica será acompanhada pelo formador.
 
@@ -147,7 +147,7 @@ Hi [name],
 
 I've confirmed your payment of [verified amount and currency] for the English-language AI Beginners course. Welcome to GALZV Academy!
 
-We start on [verified day and date], with six live online sessions, two hours each. [If known: I've noted your preferred time, [time], Lisbon time.] I'll send you the final schedule and joining link before the first session.
+We start on [verified day and date], with six live online sessions, two hours each. [If verified in the payment: Your chosen class time is [time], Lisbon time, for all six sessions.] I'll send you the joining link before the first session.
 
 I've attached a one-page guide with what you need before we start. No need to study or buy subscriptions. Before class, we will check the access you need and guide you through any necessary installations. Bring your computer and an idea you'd like to put into practice, even if it's still taking shape. Your trainer will guide the technical preparation.
 
@@ -214,11 +214,13 @@ Este repositório contém apenas modelos e procedimento genérico. Não guardar 
 - Os botões de pagamento são links HTML normais e funcionam sem JavaScript.
 - Para alterações exclusivamente documentais, rever consistência dos modelos, links, filtros, limites de autorização e ausência de dados pessoais; não efetuar pagamentos nem emails reais de teste.
 
-## Termos e reembolsos — atualização de 07/12/2026
+## Termos e reembolsos — histórico de 07/12/2026
+
+Nota de 08/12: os links atuais indicam `terms_version=2026-12-08-v1.1`. Os modelos e anexos v1.0 abaixo são históricos; antes de qualquer envio, usar a versão efetivamente aceite. Esta alteração não modifica a automação externa nem reenvia condições a alunos.
 
 - Condições públicas: https://www.galzu.pro/termos.html (PT) e #en (EN). Política de reembolsos: #reembolsos / #refunds.
 - Versão 1.0 para novas contratações após publicação: anexar ao email de confirmação o ficheiro `legal/galzv-academy-termos-2026-12-07.txt`. Um link para uma página editável não substitui o envio da cópia. Guardar a versão aceite e evidência da aceitação Stripe.
-- Máximo real de 6 alunos por turma; horários PT/EN possíveis 10–12, 16–18 e 20–22, Lisboa. Agrupar preferencialmente pelo voto maioritário; resolver a distribuição individualmente. As turmas realizam-se mesmo com um aluno. Manter dois links e pausar manualmente; não há limite automático por horário.
+- Máximo real de 6 alunos por turma; horários PT/EN possíveis 10–12, 16–18 e 20–22, Lisboa. O horário escolhido no checkout aplica-se às seis aulas; não reagrupar por voto maioritário. As turmas realizam-se mesmo com um aluno. Manter dois links e pausar manualmente; não há limite automático por horário.
 - Política final adaptada à instrução do titular de cumprir a lei: reembolso comercial mínimo de 50% com pelo menos 120 horas antes da primeira sessão acordada; depois, apuramento individual, sem recusa absoluta nem retenção automática. Direitos legais prevalecem. Toda a retenção deve ser fundamentada, proporcional e justificada; devolver mais quando legalmente devido. A cláusula inicial de ausência de reembolso foi substituída.
 - A inscrição anterior à publicação não recebe retroativamente estas condições mais restritivas. Fornecer a informação legal em falta e avaliar o prazo legal aplicável; não presumir que começou a contar antes de informação adequada.
 - Cancelamentos por email: acusar a receção sem demora, até 24h, com conteúdo e data/hora do pedido. Classificar primeiro os direitos legais, só depois a política comercial. Não reembolsar automaticamente sem verificar a inscrição e a base aplicável.

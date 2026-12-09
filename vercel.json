@@ -1,8 +1,26 @@
 {
   "buildCommand": "node scripts/build-site.cjs",
   "outputDirectory": "public",
-  "headers": [{
-    "source": "/academy/(.*)",
-    "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
-  }]
+  "headers": [
+    {
+      "source": "/academy/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?endpoint=:path*"
+    }
+  ],
+  "functions": {
+    "api/index.mjs": {
+      "maxDuration": 60
+    }
+  }
 }
