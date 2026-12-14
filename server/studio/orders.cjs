@@ -48,9 +48,11 @@ async function sendMail(order, env) {
   if (!token.ok) throw Error('mail_auth');
   const { access_token } = await token.json();
   const subject = (order.mode === 'sandbox' ? '[SANDBOX] ' : '') + 'GALZV Creative Studio - Encomenda paga - ' + order.pack;
+  const {orderReference} = await import('../../assets/studio/order-reference.mjs');
+  const briefRef = await orderReference(order.session);
   const raw = ['To: '+owner,'From: '+owner,'Subject: '+subject,'Message-ID: <'+randomUUID()+'@galzu.pro>',
     'MIME-Version: 1.0','Content-Type: text/plain; charset=utf-8','',
-    'Pacote '+order.pack+' · '+order.euros+' EUR.','Referência Stripe: '+order.session].join('\r\n');
+    'Pacote '+order.pack+' · '+order.euros+' EUR.',...(briefRef ? ['Referência do brief: '+briefRef] : []),'Referência Stripe: '+order.session].join('\r\n');
   const result = await fetch('https://gmail.googleapis.com/gmail/v1/users/'+encodeURIComponent(owner)+'/messages/send',{
     method:'POST', headers:{Authorization:'Bearer '+access_token,'Content-Type':'application/json'},
     body:JSON.stringify({raw:Buffer.from(raw).toString('base64url')}), signal:AbortSignal.timeout(8000)

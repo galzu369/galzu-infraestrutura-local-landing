@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Brief da encomenda · GALZV Creative Studio</title>
+<style>body{font:1.1rem/1.55 system-ui;background:#121212;color:#fff;max-width:38rem;margin:3rem auto;padding:0 1rem}a{color:#bcf871}output{overflow-wrap:anywhere}</style></head>
+<body><main><p>GALZV Creative Studio</p><h1>Enviar o brief</h1><p id="status">Abre esta página pela confirmação da tua compra de teste.</p><section id="brief" hidden><p>Referência da encomenda<br><output id="reference"></output></p><p><a id="compose">Preparar email do brief</a></p><p>Se a aplicação de email não abrir, envia o brief para galzuconsult@gmail.com e inclui a referência acima.</p></section></main>
+<script type="module">
+import {orderReference, briefEmail} from './assets/studio/order-reference.mjs';
+const params = new URLSearchParams(location.hash.slice(1));
+history.replaceState(null,'',location.pathname);
+const ids = params.getAll('session');
+const reference = ids.length === 1 ? await orderReference(ids[0]) : null;
+if (reference) {
+  document.getElementById('reference').textContent = reference;
+  document.getElementById('compose').href = briefEmail(reference);
+  document.getElementById('status').textContent = 'Usa esta referência no brief para o associarmos ao pagamento no Stripe.';
+  document.getElementById('brief').hidden = false;
+}
+</script></body></html>
