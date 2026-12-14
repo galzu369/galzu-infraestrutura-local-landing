@@ -20,3 +20,10 @@ for (const item of manifest) {
   fs.writeFileSync(target, bytes);
   console.log(`Verified ${item.output} (${bytes.length} bytes)`);
 }
+
+if (process.env.VERCEL_TARGET_ENV === 'studio-sandbox' &&
+    process.env.VERCEL_GIT_COMMIT_REF === 'studio-verified-preview') {
+  const {execFileSync} = require('node:child_process');
+  execFileSync(process.execPath, ['--test', 'tests/studio-brief.test.cjs'], {cwd: root, stdio:'inherit'});
+  execFileSync(process.execPath, ['scripts/verify-studio-sandbox.cjs'], {cwd: root, stdio:'inherit'});
+}
