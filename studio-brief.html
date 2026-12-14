@@ -1,17 +1,27 @@
 <!doctype html>
 <html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Brief da encomenda · GALZV Creative Studio</title>
 <style>body{font:1.1rem/1.55 system-ui;background:#121212;color:#fff;max-width:38rem;margin:3rem auto;padding:0 1rem}a{color:#bcf871}output{overflow-wrap:anywhere}</style></head>
-<body><main><p>GALZV Creative Studio</p><h1>Enviar o brief</h1><p id="status">Abre esta página pela confirmação da tua compra.</p><section id="brief" hidden><p>Referência da encomenda<br><output id="reference"></output></p><p><a id="compose">Preparar email do brief</a></p><p>Se a aplicação de email não abrir, envia o brief para galzuconsult@gmail.com e inclui a referência acima.</p></section></main>
+<body><main><p>GALZV Creative Studio</p><h1>Enviar o brief</h1><p>Introduz o código de acesso enviado no email da tua encomenda.</p><form id="access"><label>Código de acesso <input id="code" type="password" required maxlength="43" autocomplete="off"></label> <button>Abrir brief</button></form><p id="status" role="status"></p><section id="brief" hidden><p>Referência da encomenda<br><output id="reference"></output></p><p><a id="compose">Preparar email do brief</a></p><p>Se a aplicação de email não abrir, envia o brief para galzuconsult@gmail.com e inclui a referência acima.</p></section></main>
 <script type="module">
-import {orderReference, briefEmail} from './assets/studio/order-reference.mjs';
-const params = new URLSearchParams(location.hash.slice(1));
+import {briefEmail} from './assets/studio/order-reference.mjs';
 history.replaceState(null,'',location.pathname);
-const ids = params.getAll('session');
-const reference = ids.length === 1 ? await orderReference(ids[0]) : null;
-if (reference) {
-  document.getElementById('reference').textContent = reference;
-  document.getElementById('compose').href = briefEmail(reference);
-  document.getElementById('status').textContent = 'Usa esta referência no brief para o associarmos ao pagamento no Stripe.';
-  document.getElementById('brief').hidden = false;
-}
+const form=document.getElementById('access');
+const status=document.getElementById('status');
+form.onsubmit=async event=>{
+  event.preventDefault();
+  const code=document.getElementById('code');
+  try {
+    const response=await fetch('/api/studio-brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code.value.trim()}),cache:'no-store'});
+    if (!response.ok) {
+      status.textContent=response.status===403?'Código inválido ou expirado. Verifica o email da tua encomenda.':'Não foi possível abrir o brief. Tenta novamente.';
+      return;
+    }
+    const {reference,pack}=await response.json();
+    document.getElementById('reference').textContent=reference;
+    document.getElementById('compose').href=briefEmail(reference);
+    status.textContent='Pacote '+pack+' · Indica o objetivo, o público, a mensagem principal e as ligações para materiais autorizados.';
+    code.value=''; form.hidden=true;
+    document.getElementById('brief').hidden=false;
+  } catch {status.textContent='Não foi possível abrir o brief. Tenta novamente.';}
+};
 </script></body></html>

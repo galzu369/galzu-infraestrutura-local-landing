@@ -13,6 +13,7 @@ export default {
     const url = new URL(request.url);
     const pathname = url.pathname === '/api/index' ? '/api/' + url.searchParams.get('endpoint') : url.pathname;
     if (pathname === '/api/studio-orders') return studio.handle(request);
+    if (pathname === '/api/studio-brief') return studio.lookup(request);
     const handler = routes.get(pathname);
     if (!handler) return new Response('Not found', { status: 404 });
     // Standard Request preserves the signature bytes; no JSON body parser runs here.

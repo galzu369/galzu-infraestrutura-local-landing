@@ -17,10 +17,10 @@ async function verify() {
   assert.equal(parsed.username,'studio_runtime');
   assert.ok(parsed.password && !parsed.password.includes('**'));
   assert.ok(parsed.hostname.endsWith('.neon.tech'));
-  const env = {STUDIO_MODE:'sandbox', VERCEL_ENV:'preview', STUDIO_WEBHOOK_SECRET:randomUUID()};
+  const env = {STUDIO_MODE:'sandbox', VERCEL_ENV:'preview', STUDIO_WEBHOOK_SECRET:randomUUID(), STUDIO_BRIEF_SECRET:randomUUID(), STUDIO_BRIEF_ORIGIN:'https://example.invalid'};
   const session = 'cs_test_studio_probe_' + randomUUID().replaceAll('-', '');
   const body = JSON.stringify({type:'checkout.session.completed', livemode:false, data:{object:{
-    id:session, object:'checkout.session', livemode:false, mode:'payment', status:'complete',
+    customer_details:{email:'buyer@example.invalid'}, id:session, object:'checkout.session', livemode:false, mode:'payment', status:'complete',
     payment_status:'paid', currency:'eur', amount_total:6900, payment_link:'plink_1UmHxO2fERZEtVckbVWEmLTR'
   }}});
   let sends = 0;
@@ -38,7 +38,7 @@ async function verify() {
         'stripe-signature':Stripe.webhooks.generateTestHeaderString({payload:body,secret:env.STUDIO_WEBHOOK_SECRET})
       }}), env, {db,send:async()=>{sends++;return 'inert-sandbox';}});
       assert.equal(response.status,204);
-      assert.equal(sends,1);
+      assert.equal(sends,2);
       if (replay) {
         stage = 'persisted record';
         const {rows} = await db.query('SELECT state,provider_id FROM studio_orders.notice WHERE mode=$1 AND session_id=$2',['sandbox',session]);

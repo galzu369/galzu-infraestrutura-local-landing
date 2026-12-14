@@ -24,7 +24,7 @@ for (const item of manifest) {
 if (process.env.VERCEL_TARGET_ENV === 'studio-sandbox' &&
     process.env.VERCEL_GIT_COMMIT_REF === 'studio-verified-preview') {
   const {execFileSync} = require('node:child_process');
-  execFileSync(process.execPath, ['--test', 'tests/studio-brief.test.cjs'], {cwd: root, stdio:'inherit'});
+  execFileSync(process.execPath, ['--test', 'tests/studio-brief.test.cjs', 'tests/studio-orders.test.cjs'], {cwd: root, stdio:'inherit'});
   if (process.env.VERCEL_GIT_COMMIT_MESSAGE?.startsWith('Verificar a ligação Studio em leitura')) {
     execFileSync(process.execPath, ['scripts/check-studio-readonly.cjs'], {cwd: root, stdio:'inherit'});
   }
