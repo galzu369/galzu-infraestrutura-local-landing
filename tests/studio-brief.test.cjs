@@ -31,3 +31,15 @@ test('Referência live sintética no brief e no texto do aviso', async () => {
   assert.ok(notice.includes(ref));
   assert.ok(!notice.includes(session));
 });
+
+test('O aviso Premium sandbox e o brief usam a mesma referência', async () => {
+  const {orderReference, briefEmail, noticeText} = await import('../assets/studio/order-reference.mjs');
+  const session = 'cs_test_syntheticPremium123';
+  const reference = await orderReference(session);
+  assert.match(reference, /^ST-[a-f0-9]{32}$/);
+  const notice = await noticeText('Premium', 249, session);
+  const subject = new URL(briefEmail(reference)).searchParams.get('subject');
+  assert.ok(subject.includes(reference));
+  assert.ok(notice.includes(reference));
+  assert.ok(!notice.includes(session));
+});
