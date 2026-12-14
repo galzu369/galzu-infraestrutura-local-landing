@@ -14,7 +14,20 @@ test('Duas encomendas Start produzem briefs identificáveis sem revelar a sessã
     assert.ok(draft.searchParams.get('body').includes(ref));
     assert.ok(!draft.href.includes(sessions[i]));
   }
-  for (const invalid of [undefined,'cs_live_example123','{CHECKOUT_SESSION_ID}','cs_test_']) {
+  for (const invalid of [undefined,'cs_other_example123','{CHECKOUT_SESSION_ID}','cs_test_']) {
     assert.equal(await orderReference(invalid),null);
   }
+});
+
+test('Referência live sintética no brief e no texto do aviso', async () => {
+  const {orderReference, briefEmail} = await import('../assets/studio/order-reference.mjs');
+  const session = 'cs_live_syntheticExample123';
+  const ref = await orderReference(session);
+  assert.match(ref, /^ST-[a-f0-9]{32}$/);
+  assert.ok(new URL(briefEmail(ref)).searchParams.get('subject').includes(ref));
+  assert.notEqual(ref, await orderReference(session.replace('live', 'test')));
+  const {noticeText} = await import('../assets/studio/order-reference.mjs');
+  const notice = await noticeText('Start', 69, session);
+  assert.ok(notice.includes(ref));
+  assert.ok(!notice.includes(session));
 });
