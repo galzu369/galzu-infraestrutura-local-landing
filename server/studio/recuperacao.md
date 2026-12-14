@@ -29,3 +29,9 @@ Se o resultado for zero, volta a ler o registo. Se a entrega for incerta, manté
 Para cada brief, obtém a referência única do pagamento ou do recibo do comprador e resolve-a no Stripe até à sessão paga do Studio no ambiente correto. Compara o pacote e o contacto de compra em privado. Guarda a associação pela sessão e pelo identificador da mensagem. Se o comprador indicar apenas pacote, nome e email e existir ambiguidade, deixa o brief por associar e pede a referência do recibo. Não escolhas por ordem de chegada. Uma referência identifica uma encomenda, mas não autentica o remetente.
 
 O teste isolado usa referências de ensaios locais. No sandbox Stripe observado existe uma compra Start e uma Premium. O percurso comprador atual requer validação de uma referência acessível ao comprador antes do lançamento.
+
+## Dois envios
+
+A chave do envio interno está em studio_orders.notice. O email do comprador usa studio_orders.buyer_notice com a mesma chave de ambiente e sessão. Concilia cada tipo de envio separadamente. Se o transporte garantir que a mensagem não foi submetida, o marcador retry:not-submitted autoriza nova tentativa apenas dessa mensagem. Um timeout ou falha depois da aceitação exige verificar Enviados e Caixa de entrada antes de atualizar a linha correspondente. Uma mensagem aceite não constitui prova de entrega. Não registes códigos de acesso.
+
+A migração da tabela buyer_notice e os respetivos privilégios de SELECT, INSERT das colunas de criação e UPDATE apenas de state e provider_id devem ser aplicados exclusivamente na base sandbox antes do ensaio alojado. O transporte externo permanece desligado nesta revisão. Para gerar os emails de teste são necessários uma origem HTTPS fixa do brief e um segredo exclusivo do Studio com pelo menos 32 bytes.
