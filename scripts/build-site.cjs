@@ -6,7 +6,7 @@ const out = path.join(root, 'public');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 for (const name of fs.readdirSync(root)) {
-  if (/\.(html|css|js|ico)$/.test(name) || ['assets', 'academy', 'legal', 'robots.txt', 'sitemap.xml'].includes(name)) {
+  if (/\.(html|css|js|ico)$/.test(name) || ['assets', 'academy', 'legal', 'robots.txt', 'sitemap.xml', 'cbcaef46350d2bfab2a8300a5555ae20.txt'].includes(name)) {
     fs.cpSync(path.join(root, name), path.join(out, name), { recursive: true });
   }
 }
