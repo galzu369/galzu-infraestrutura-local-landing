@@ -255,6 +255,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
   [data-enter], .passo.rev { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+.nav .studio-nav { display: inline-flex; align-items: center; min-height: 34px; }
+@media (max-width: 380px) { .top .wrap { flex-wrap: wrap; column-gap: 8px; row-gap: 2px; } }
 /* Formação: entrada para o percurso próprio, sem alterar o diagnóstico. */
 .formacao-nav { color: var(--gold); font-size: 14px; text-decoration: none; white-space: nowrap; }
 .formacao-home { padding: 64px 0; border-top: 1px solid #CFC8B8; }
@@ -272,6 +274,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
   <div class="wrap">
     <a class="brand" href="#topo" aria-label="Galzu"><img src="assets/galzu-assinatura-horizontal-dark.svg" alt="Galzu"></a>
     <nav class="nav" aria-label="Principal">
+      <a class="formacao-nav studio-nav" href="/studio.html">Creative Studio</a>
       <a class="formacao-nav" href="formacao.html" data-i18n="formacao_nav">Formação IA</a>
       <div class="lang" role="group" aria-label="Língua / Language">
         <button type="button" data-lang="pt" aria-pressed="true">PT</button>
