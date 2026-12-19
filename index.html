@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<title>Galzu | Estrutura para negócios</title>
-<meta name="description" content="Galzu para restaurantes: compras, stock, custos e vendas num só sistema, com o nome do teu restaurante. Implementado à distância, em todo o Portugal. Pede o diagnóstico gratuito.">
-<link rel="canonical" href="https://galzu.pro">
-<meta property="og:title" content="Galzu | Estrutura para negócios">
+<title>Gestão de restaurantes em Portugal | GALZV</title>
+<meta name="description" content="GALZV para restaurantes: compras, stock, custos e vendas num só sistema, com o nome do teu restaurante. Implementado à distância, em todo o Portugal. Pede o diagnóstico gratuito.">
+<link rel="canonical" href="https://www.galzu.pro/">
+<meta property="og:title" content="Gestão de restaurantes em Portugal | GALZV">
 <meta property="og:description" content="A margem do teu restaurante, à vista. Diagnóstico gratuito de 20 minutos.">
-<meta property="og:url" content="https://galzu.pro">
+<meta property="og:url" content="https://www.galzu.pro/">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/galzu-favicon.svg" type="image/svg+xml">
@@ -266,6 +266,47 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
 .formacao-home small { display: block; margin-top: 14px; color: #655F53; }
 @media(max-width:700px) { .formacao-home .wrap { grid-template-columns: 1fr; gap: 20px; } .formacao-nav { font-size: 12px; } .nav { gap: 10px; } }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.galzu.pro/#organization",
+      "name": "GALZV",
+      "alternateName": "Galzu",
+      "url": "https://www.galzu.pro/",
+      "logo": "https://www.galzu.pro/assets/galzu-logo-dark.svg",
+      "founder": {
+        "@type": "Person",
+        "name": "Filipe Catalão"
+      },
+      "sameAs": [
+        "https://www.instagram.com/galzugal/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "url": "https://www.galzu.pro/",
+      "name": "GALZV",
+      "alternateName": "Galzu",
+      "publisher": {
+        "@id": "https://www.galzu.pro/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "GALZV para Restaurantes",
+      "url": "https://www.galzu.pro/",
+      "provider": {
+        "@id": "https://www.galzu.pro/#organization"
+      },
+      "serviceType": "Sistema personalizado de gestão de compras, stock, custos e vendas para restaurantes",
+      "areaServed": "Portugal"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#diagnostico" data-i18n="skip">Saltar para o pedido de diagnóstico</a>
@@ -494,7 +535,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
     document.querySelectorAll('a[href="formacao.html"], a[href="training.html"]').forEach(function (a) { a.href = l === 'en' ? 'training.html' : 'formacao.html'; });
     document.documentElement.lang = l;
     [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
-    document.title = l === 'en' ? 'Galzu | Structure for businesses' : 'Galzu | Estrutura para negócios';
+    document.title = l === 'en' ? 'Restaurant management in Portugal | GALZV' : 'Gestão de restaurantes em Portugal | GALZV';
     try { localStorage.setItem('galzu-lang', l); } catch (x) {}
   }
   [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
